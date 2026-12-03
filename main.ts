@@ -33,4 +33,6 @@ const written = readFileSync(outPath, "utf8");
 assert.equal(written, line + "\n", "entry.txt read-back does not match the review line");
 assert.equal(written.trim().split("\n").length, 1, "entry.txt must be a single line");
 assert.ok(written.trim().length >= 1 && written.trim().length <= 160, "entry.txt read-back outside the 1-160 character gate");
+assert.equal(written.trim().split(/\s+/).length, words, "entry.txt read-back word count changed");
+assert.ok(written.trim().endsWith("."), "a one-sentence review must end with a full stop");
 console.error(`wrote ${outPath}: ${written.trim().length} characters, ${words} words, 1 line`);
